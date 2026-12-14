@@ -1,18 +1,29 @@
-# Curso sobre Git e GitHub oferecido pela plataforma de estudo Codedéx
-## Conteúdos:
-- git init -> inicializa um projeto acompanha pelo git.
-- git remote -> gerencia as conexões com o repositório remoto.
-- git branch -> renomeia o ramo para main.
-- git add -> quais arquivos alterados deve ser incluido no próximo commit.
-- git commit -> uma captura do código atual que ficará salvo.
-- git status -> mostra os arquivos prontos, não preparados e não rastreados para o commit.
-- git push -> empurra alterações para o repositório remoto.
-- git clone -> clona um repositório remoto no github para a sua máquina local.
-- forking -> cria uma cópia pessoa do repositório de outra pessoa, em que pode fazer alterações sem modificar o projeto original.
-- git switch -> mudança de linha/branch.
-- git checkout -> cria uma nova branch e muda para ela.
-- git pull -> atualiza o repositório local de acordo com as mudanças do remoto.
-- git merge -> mescla as branches, dependendo de qual você deseja.
-- git pull request -> Solicitação para alterações em uma branch seja passada para o ramo main.
-teste
-#### Última atulização: 10 de setembro de 2026
+# Git e GitHub · anotações do Codédex
+
+Neste fork registrei a prática do capítulo 2 do curso de Git e GitHub do Codédex. [Pull request do exercício neste fork](https://github.com/marcosvs11/github-chapter-2-sandbox/pull/1).
+
+## Começar e registrar alterações
+
+| Comando | Uso |
+| --- | --- |
+| `git init` | Iniciar um repositório na pasta atual. |
+| `git clone <url>` | Criar uma cópia local de um repositório existente. |
+| `git remote -v` | Consultar os nomes e endereços dos repositórios remotos. |
+| `git status` | Conferir a branch atual e o estado dos arquivos. |
+| `git add README.md` | Preparar a versão atual do README para o próximo commit. |
+| `git commit -m "docs: revisa anotações de Git"` | Registrar localmente as alterações preparadas. |
+
+## Trabalhar com branches
+
+- `git branch` lista as branches locais. `git branch -m novo-nome` renomeia a branch atual.
+- `git switch nome` muda para uma branch existente. `git switch -c nome` cria uma branch e muda para ela.
+- `git checkout -b nome` também cria uma branch e muda para ela.
+- `git merge nome` integra a branch indicada à branch atual.
+
+## Colaborar pelo GitHub
+
+Um **fork** é uma cópia do repositório na minha conta do GitHub. Posso clonar esse fork para trabalhar no computador.
+
+Com `git push -u origin nome`, envio a branch local indicada ao remoto e configuro seu acompanhamento. Com `git pull`, busco e integro as alterações da branch remota acompanhada, conforme a configuração do Git.
+
+Um **pull request** é uma proposta de integração entre branches. Posso abri-lo pelo GitHub ou com `gh pr create` na GitHub CLI. Antes do envio, confiro o repositório de destino, a branch de base e as alterações propostas.
